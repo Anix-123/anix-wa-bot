@@ -1,43 +1,77 @@
 # Anix WA Bot
 
-WhatsApp bot project. This is a clean repository with my own code.
+A small WhatsApp bot, written and maintained by me. This is a clean repository with my own code. It replaces the old `Gifted-Md` fork, which GitHub blocked.
 
-It replaces the old `Gifted-Md` fork, which GitHub blocked.
+## What the bot does
 
-## Goal
+- Connects to WhatsApp with a QR code.
+- Reads the messages in your chats and groups.
+- Answers simple commands with the `!` prefix.
 
-A small WhatsApp bot, written and maintained by me. No code from the blocked fork goes in this repository. All files here come from my own work.
+## Commands
 
-## Status
+| Command | Action |
+| --- | --- |
+| `!help` | Show the command list |
+| `!ping` | Check that the bot is online |
+| `!owner` | Show the owner contact |
 
-Work in progress. The code is not here yet. See the next section to add it.
+## Install
 
-## Add my code
+You need Node.js 18 or newer.
 
-1. Open a terminal on my computer.
-2. Clone this repository:
+1. Clone the repository:
 
    ```bash
    git clone https://github.com/Anix-123/anix-wa-bot.git
    cd anix-wa-bot
    ```
 
-3. Copy my own files into this folder. Do not copy the blocked fork.
-4. Check that no secret file goes in. `node_modules`, `.env` and session files are ignored by `.gitignore`.
-5. Commit and push:
+2. Install the packages:
 
    ```bash
-   git add .
-   git commit -m "feat: add bot code"
-   git push origin main
+   npm install
    ```
 
-## Rules
+3. Copy the settings file and change the values:
 
-- Keep secrets out of the repository. Put keys in `.env`.
-- Use small commits with clear messages.
-- Do not send spam or bulk messages. Follow the GitHub Terms of Service and the WhatsApp Terms of Service.
+   ```bash
+   cp .env.example .env
+   ```
+
+4. Start the bot:
+
+   ```bash
+   npm start
+   ```
+
+5. Scan the QR code: open WhatsApp on your phone, then **Linked devices**, then **Link a device**.
+
+## Settings
+
+The `.env` file holds the settings:
+
+- `BOT_NAME`: the name in the help message.
+- `PREFIX`: the character before a command. Default is `!`.
+- `OWNER_NUMBER`: your number with the country code, without `+`.
+- `SESSION_PATH`: the folder for the login keys. Default is `auth`.
+- `LOG_LEVEL`: the log detail. Default is `silent`.
+
+## Add a command
+
+Open `src/commands.js`. Add a function to the `commands` object. The function returns the reply text. `!help` shows the new command when you add it to the list.
+
+## Safety rules
+
+- Keep secrets out of the repository. The `.env` file and the `auth` folder are ignored by Git.
+- Never share the contents of the `auth` folder. These keys control your WhatsApp account.
+- Do not send spam or bulk messages. Follow the WhatsApp Terms of Service and the GitHub Terms of Service.
+- This project uses an unofficial WhatsApp library. WhatsApp can block a number that uses it. Use a test number first.
+
+## Status
+
+The code is new. It is not tested on a phone yet.
 
 ## License
 
-Not set yet.
+MIT.
