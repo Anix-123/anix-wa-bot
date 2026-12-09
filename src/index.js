@@ -9,6 +9,7 @@ const pino = require('pino');
 
 const config = require('./config');
 const { runCommand } = require('./commands');
+const { isAllowedSender } = require('./owner');
 
 const logger = pino({ level: config.logLevel });
 
@@ -25,6 +26,10 @@ function getText(message) {
 }
 
 async function start() {
+  if (!config.ownerNumber) {
+    console.log('OWNER_NUMBER is not set. The bot will answer no one. Add your number to .env and start again.');
+  }
+
   const { state, saveCreds } = await useMultiFileAuthState(config.sessionPath);
 
   const sock = makeWASocket({
@@ -66,6 +71,10 @@ async function start() {
 
     for (const msg of messages) {
       if (!msg.message || msg.key.fromMe) continue;
+
+      // In a group, the sender is the participant. In a chat, it is the chat.
+      const sender = msg.key.participant || msg.key.remoteJid;
+      if (!isAllowedSender(sender, config.ownerNumber)) continue;
 
       const text = getText(msg.message).trim();
       const reply = runCommand(text);

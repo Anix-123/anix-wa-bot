@@ -5,8 +5,8 @@ A small WhatsApp bot, written and maintained by me. This repository holds my own
 ## What the bot does
 
 - Connects to WhatsApp with a QR code.
-- Reads the messages in your chats and groups.
 - Answers simple commands with the `!` prefix.
+- Answers only your number (the owner number).
 
 ## Commands
 
@@ -53,9 +53,19 @@ The `.env` file holds the settings:
 
 - `BOT_NAME`: the name in the help message.
 - `PREFIX`: the character before a command. Default is `!`.
-- `OWNER_NUMBER`: your number with the country code, without `+`.
+- `OWNER_NUMBER`: your number with the country code, without `+`. The bot answers only this number. If it is empty, the bot answers no one.
 - `SESSION_PATH`: the folder for the login keys. Default is `auth`.
 - `LOG_LEVEL`: the log detail. Default is `silent`.
+
+## Test
+
+Run the tests without WhatsApp:
+
+```bash
+npm test
+```
+
+The tests check the three commands and the owner number filter. They do not use the network and they do not need a phone.
 
 ## Add a command
 
@@ -70,7 +80,7 @@ Open `src/commands.js`. Add a function to the `commands` object. The function re
 
 ## Status
 
-The code is new. It is not tested on a phone yet.
+The code is new. The tests are not run yet. The bot is not tested on a phone yet.
 
 ## License
 
