@@ -1,6 +1,6 @@
 # Anix WA Bot
 
-A small WhatsApp bot, written and maintained by me. This is a clean repository with my own code. It replaces the old `Gifted-Md` fork, which GitHub blocked.
+A small WhatsApp bot, written and maintained by me. This repository holds my own code.
 
 ## What the bot does
 
