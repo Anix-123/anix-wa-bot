@@ -1,5 +1,9 @@
 # Anix WA Bot
 
+[![Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white)](#)
+[![Licence : MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
+[![Dernier commit](https://img.shields.io/github/last-commit/Anix-123/anix-wa-bot?label=mise%20%C3%A0%20jour)](https://github.com/Anix-123/anix-wa-bot/commits/main)
+
 A small WhatsApp bot, written and maintained by me. This repository holds my own code.
 
 ## What the bot does
